@@ -321,6 +321,17 @@ require("lazy").setup({
         options = {
           theme = "auto",      -- follow the active colorscheme (vscode/tokyonight)
           globalstatus = true, -- one statusline for the whole window, not per-split
+          disabled_filetypes = {
+            winbar = { "neo-tree" }, -- no breadcrumb over the file explorer
+          },
+        },
+        -- Winbar: the file's path (relative to cwd) at the top of each split,
+        -- e.g. lua/config/lsp.lua. Shown on unfocused splits too.
+        winbar = {
+          lualine_c = { { "filename", path = 1 } },
+        },
+        inactive_winbar = {
+          lualine_c = { { "filename", path = 1 } },
         },
       })
     end,
