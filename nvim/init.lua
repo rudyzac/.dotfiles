@@ -28,6 +28,22 @@ vim.opt.smartcase = true    -- ...but become case-sensitive when the pattern has
 -- Don't soft-wrap long lines; let them run off-screen (better for code)
 vim.opt.wrap = false
 
+-- Code folding from the treesitter syntax tree (functions, classes, blocks).
+-- Files open fully expanded; collapse with za/zc/zo or by clicking the
+-- chevrons in the fold column (drawn by statuscol.nvim, below).
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldtext = ""       -- show a folded line with its own syntax highlighting
+vim.opt.foldlevel = 99      -- nothing starts folded...
+vim.opt.foldlevelstart = 99 -- ...in any buffer
+vim.opt.foldcolumn = "1"    -- room for one chevron in the gutter
+vim.opt.fillchars:append({
+  fold = " ",                -- no dashes trailing after a folded line
+  foldopen = "\u{f47c}",     -- expanded fold (Nerd Font chevron-down)
+  foldclose = "\u{f460}",    -- collapsed fold (Nerd Font chevron-right)
+  foldsep = " ",             -- no bar alongside the body of an open fold
+})
+
 -- Use the system clipboard for yank/delete/paste
 vim.opt.clipboard = "unnamedplus"
 
@@ -332,6 +348,30 @@ require("lazy").setup({
         },
         inactive_winbar = {
           lualine_c = { { "filename", path = 1 } },
+        },
+      })
+    end,
+  },
+
+  -- ==============================
+  -- Statuscol (clickable fold chevrons in the gutter)
+  -- ==============================
+  {
+    "luukvbaal/statuscol.nvim",
+    config = function()
+      local builtin = require("statuscol.builtin")
+      require("statuscol").setup({
+        relculright = true, -- right-align the current line number, like the others
+        -- Leave the explorer and terminals with their own gutters.
+        ft_ignore = { "neo-tree" },
+        bt_ignore = { "terminal" },
+        -- VS Code order: signs, line numbers, then the fold chevron. The
+        -- built-in fold column prints nesting depth as digits once folds go
+        -- deeper than its width; foldfunc draws just the chevron.
+        segments = {
+          { text = { "%s" }, click = "v:lua.ScSa" },
+          { text = { builtin.lnumfunc, " " }, click = "v:lua.ScLa" },
+          { text = { builtin.foldfunc, " " }, click = "v:lua.ScFa" },
         },
       })
     end,
