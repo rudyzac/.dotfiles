@@ -116,6 +116,9 @@ alias nv='nvim'
 # Restore default Ctrl+U behavior
 bindkey '^U' backward-kill-line
 
+# fzf shell integration: Ctrl-R (history), Ctrl-T (files), Alt-C (cd)
+source <(fzf --zsh)
+
 # Optional: personal PATH or other environment variables
 # export PATH="$HOME/bin:/usr/local/bin:$PATH"
 # export LANG=en_US.UTF-8
