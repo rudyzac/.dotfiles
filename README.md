@@ -60,6 +60,25 @@ Run the following command and answer **Yes** when asked whether to install **Mes
 p10k configure
 ```
 
+### 5. Install fzf
+
+`.zshrc` loads [fzf](https://github.com/junegunn/fzf)'s shell integration, so install it with Homebrew:
+
+```zsh
+brew install fzf
+```
+
+Nothing else to do — `.zshrc` already contains `source <(fzf --zsh)`. Open a new terminal and you get:
+
+- **Ctrl-R** — fuzzy search through command history.
+- **Ctrl-T** — fuzzy-pick a file and paste its path into the current command.
+- **Alt-C** — fuzzy-pick a directory and `cd` into it. On macOS this needs the terminal to treat Option as Meta.
+
+Notes:
+
+- Without fzf installed, every new shell prints `command not found: fzf` at startup (the shell still works, just without these bindings).
+- Ignore the Homebrew post-install hint about adding `set rtp+=/opt/homebrew/opt/fzf` to `.vimrc`. The Neovim config uses Telescope with `telescope-fzf-native.nvim`, which compiles its own copy of fzf's matching code and does not use the Homebrew fzf.
+
 ---
 
 ## For VSCode Users: fixing Powerlevel10k icons in the VSCode terminal
